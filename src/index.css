@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 22%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 22%;
+    --input: 217 33% 22%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Traffic signal colors */
+    --signal-red: 0 84% 50%;
+    --signal-yellow: 45 100% 51%;
+    --signal-green: 142 76% 45%;
+    --signal-off: 217 33% 25%;
+
+    /* Alert colors */
+    --alert-emergency: 0 84% 60%;
+    --alert-glow: 0 100% 50%;
+
+    /* Dashboard specific */
+    --panel-bg: 222 47% 12%;
+    --panel-border: 217 33% 20%;
+    --status-online: 142 76% 45%;
+
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 22%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .signal-glow-red {
+    box-shadow: 0 0 30px 10px hsl(var(--signal-red) / 0.6),
+                0 0 60px 20px hsl(var(--signal-red) / 0.3);
+  }
+
+  .signal-glow-yellow {
+    box-shadow: 0 0 30px 10px hsl(var(--signal-yellow) / 0.6),
+                0 0 60px 20px hsl(var(--signal-yellow) / 0.3);
+  }
+
+  .signal-glow-green {
+    box-shadow: 0 0 30px 10px hsl(var(--signal-green) / 0.6),
+                0 0 60px 20px hsl(var(--signal-green) / 0.3);
+  }
+
+  .alert-pulse {
+    animation: alertPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes alertPulse {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 20px 5px hsl(var(--alert-emergency) / 0.5);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 40px 15px hsl(var(--alert-emergency) / 0.8);
+    }
+  }
+
+  .panel-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--panel-bg)) 0%,
+      hsl(222 47% 10%) 100%
+    );
+  }
+
+  .mono-font {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
